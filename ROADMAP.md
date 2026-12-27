@@ -16,7 +16,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 | R04 | Product specification | Draft | Define the MVP input, output, acceptance fixtures, compatibility and exit behavior. |
 | R05 | Architecture | Draft | Review trust boundaries, isolation and failure behavior. Record decisions as ADRs. |
 | R06 | Proof of concept | Implemented | Run the local CLI against passing, failing and invalid fixtures. |
-| R07 | Core engine | Planned | Exercise a local sample receiver with duplicate and reordered synthetic events. Record business outcomes and database uniqueness constraints, and add restart and concurrent-delivery tests. |
+| R07 | Core engine | Implemented locally | [Synthetic receiver](docs/cli.md#receiver-demo) with a SQLite effects ledger. [Tests](tests/test_receiver.py) cover reordering, process restart, uniqueness, rollback and concurrent retries. |
 | R08 | CLI / API | Partial | Version the fixture and output contracts. Add upgrade and invalid-input coverage. |
 | R09 | Web workspace | Planned | Ship a local UI only if pilot feedback shows that it improves the evidence triage workflow. |
 | R10 | Integrations | Planned | Add a local adapter around one reference tool with reproducible fixtures and no mandatory paid credentials. |
@@ -33,12 +33,12 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 
 | Priority | Requirement | Evidence and remaining work |
 | --- | --- | --- |
-| P0 | Working software | R06 CLI present; R07 MVP planned |
+| P0 | Working software | R06 checker and R07 single-order receiver demo implemented locally |
 | P0 | OSI license | LICENSE |
 | P0 | Free core and local operation | Standard-library runtime; RULES.md |
 | P0 | Installation and English README | README.md |
 | P0 | Unit tests | Direct engine assertions in tests/ |
-| P0 | Integration tests | CLI with synthetic fixtures; external adapters planned |
+| P0 | Integration tests | Local database, process restart and CLI replay covered. External adapters planned. |
 | P0 | End-to-end tests | Process-level proof-of-concept checks; product E2E planned |
 | P0 | CI/CD | [Initial hosted CI passed](https://github.com/Parsa-Emami/hook-invariant/actions/runs/45611447328); draft-release workflow committed |
 | P0 | Branch protection | [Active Protect main ruleset](https://github.com/Parsa-Emami/hook-invariant/rules/28073914) and .github/rulesets/main.json |

@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | File to CLI | Oversized, malformed or ambiguous JSON | Size limit, rejects duplicate keys and handles invalid input without echoing raw input |
 | Evaluator to report | Identifiers or evidence accidentally disclosed | Use synthetic fixtures, inspect output before sharing and keep results outside Git |
+| Receiver demo | Repeated, conflicting or reordered attempts | Fixed synthetic inputs, isolated temporary SQLite database, atomic outcome journal and unique business effects |
 | GitHub Actions | Untrusted contributions or dependency drift | Read-only PR jobs, full-SHA action pins and no mandatory product secrets |
 | Build to release | Substituted or incomplete artifacts | SHA-256 manifest, signed provenance and signed SBOM attestations in release workflow |
 
