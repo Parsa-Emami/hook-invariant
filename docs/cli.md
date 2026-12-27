@@ -10,4 +10,6 @@ Run `python3 check.py <fixture.json>` from the repository or pass the absolute p
 
 The output contains a `findings` array. The negative fixture demonstrates `duplicate_applied`.
 
+Map each source state to an array of complete target state names in `transitions`. State names and event IDs must be non-blank strings. The `deliveries` array may be empty. A single string in place of a target array yields exit 2.
+
 Run `python3 scripts/benchmark.py` for 100 measured evaluator invocations against the checked-in negative fixture after one warm-up. Results are machine-specific. See R12 before comparing performance across systems.
